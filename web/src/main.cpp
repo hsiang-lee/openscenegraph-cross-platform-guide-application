@@ -1,6 +1,8 @@
 
 #include <emscripten.h>
 #include <SDL2/SDL.h>
+#include <osg/Group>
+#include <osg/MatrixTransform>
 
 #include "main.h"
 
@@ -26,6 +28,12 @@ void loop()
 
 int main(int argc, char *argv[])
 {
+    osg::setNotifyLevel(osg::NotifySeverity::INFO);
+    auto env_group = new osg::Group;
+    auto env_origin2odr = new osg::MatrixTransform;
+    env_group->addChild(env_origin2odr);
+    printf("***********************\n");
+
     // Make sure SDL is working.
     if (SDL_Init(SDL_INIT_VIDEO) < 0)
     {
@@ -43,7 +51,7 @@ int main(int argc, char *argv[])
     // Create rendering window.
     int width = 800;
     int height = 600;
-    SDL_Window* window =
+    SDL_Window *window =
         SDL_CreateWindow(
             "OSGWeb",
             SDL_WINDOWPOS_CENTERED,
@@ -65,4 +73,3 @@ int main(int argc, char *argv[])
     emscripten_set_main_loop(loop, -1, 0);
     return 0;
 }
-
